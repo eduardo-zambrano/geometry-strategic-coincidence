@@ -11,7 +11,7 @@ python3 verify_576_enumeration.py
 
 echo
 echo "########################################################################"
-echo "# 2. 2x2 worked examples (Sections 4.6, Appendix B)"
+echo "# 2. 2x2 worked examples (Section 4.6, Appendix B)"
 echo "########################################################################"
 python3 verify_2x2_classification.py
 
@@ -29,7 +29,7 @@ python3 verify_certificate_dichotomy.py
 
 echo
 echo "########################################################################"
-echo "# 5. Pre-tightness counterexample (Remark 6.4)"
+echo "# 5. Pre-tightness counterexample (Section 6.1)"
 echo "########################################################################"
 python3 verify_pretightness_remark.py
 

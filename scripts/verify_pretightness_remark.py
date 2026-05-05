@@ -1,7 +1,10 @@
 """
-Replicates the example used in Remark 6.4 (Section 6.1, "Relation to pre-tight
+Replicates the counterexample from Section 6.1 ("Relation to pre-tight
 games"): the game A = B = [[1, 0], [0, 0]] is strategically coincident
-(CE = conv(NE)) but NOT pre-tight in the sense of Viossat (2006).
+(CE = conv(NE)) but NOT pre-tight in the sense of Viossat (2006). This
+example appears in the body of Section 6.1 and motivates the discussion
+in Remark 6.4 ("Why we do not subsume strategic coincidence under
+pre-tightness").
 
 This shows that strategic coincidence does not imply pre-tightness.
 """
@@ -14,7 +17,7 @@ def main():
     B = [[1, 0], [0, 0]]
 
     print("=" * 60)
-    print("Remark 6.4 verification: A = B = [[1,0],[0,0]]")
+    print("Section 6.1 counterexample: A = B = [[1,0],[0,0]]")
     print("=" * 60)
 
     # 1. Compute CE polytope

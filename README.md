@@ -31,7 +31,7 @@ by the 576-game enumeration.
 | 2 | `verify_2x2_classification.py` | The worked examples of Section 4.6 and Appendix B (Matching Pennies, Prisoner's Dilemma, complete indifference, symmetric coordination, the degenerate non-CI/non-CS example) and the Battle of the Sexes used in Figure 1 |
 | 3 | `verify_3x3_example.py` | Example 5.4 and Proposition 5.5: the 3×3 game with a rectangular-support non-product CE vertex, all twelve obedience inequalities, the active 9×9 vertex condition, and the symbolic open-set persistence claim. Also reproduces Appendix C's determinant calculation |
 | 4 | `verify_certificate_dichotomy.py` | Theorem 5.6: each of the three alternatives (non-rectangular, rank-one-forcing, generically non-product) demonstrated on concrete certificates |
-| 5 | `verify_pretightness_remark.py` | The counterexample of Section 6.1, Remark 6.4: the game $A = B = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ is strategically coincident but not pre-tight |
+| 5 | `verify_pretightness_remark.py` | The counterexample in Section 6.1 motivating Remark 6.4: the game $A = B = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ is strategically coincident but not pre-tight |
 
 ## Method
 
@@ -116,7 +116,7 @@ to Example 5.4, this evaluates to $1/18$ as expected.
     ├── verify_3x3_example.py          Example 5.4, Proposition 5.5,
     │                                  Appendix C
     ├── verify_certificate_dichotomy.py Theorem 5.6 (three cases)
-    └── verify_pretightness_remark.py  Remark 6.4
+    └── verify_pretightness_remark.py  Section 6.1 counterexample
 ```
 
 ## Reading the scripts

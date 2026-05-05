@@ -1,6 +1,6 @@
 """
 Replicates Theorem 4.2 (Complete 2x2 Classification) and the worked examples
-in Sections 4.6 and Appendix B.
+in Section 4.6 and Appendix B.
 
 For each game in a hand-curated list, computes:
   - payoff differences d1, d2, e1, e2
@@ -9,7 +9,7 @@ For each game in a hand-curated list, computes:
   - whether each candidate is a feasible non-product CE vertex
   - whether CE = conv(NE) by direct vertex enumeration
 
-Reproduces the conclusions of Examples 4.6, 4.7, 4.8 (main text) and B.1, B.2,
+Reproduces the conclusions of Examples 4.5, 4.6, 4.7 (main text) and B.1, B.2,
 B.3 (appendix), as well as the symmetric coordination game A=B=[[2,0],[0,2]]
 (which has CE strictly containing conv(NE), per Example B.2).
 """
@@ -52,24 +52,24 @@ def analyze(name, A, B):
 
 def main():
     print("=" * 70)
-    print("2x2 classification: paper Examples 4.6, 4.7, 4.8 and Appendix B")
+    print("2x2 classification: paper Examples 4.5, 4.6, 4.7 and Appendix B")
     print("=" * 70)
 
-    # Example 4.6 (paper): a coordination game with strict inclusion
-    eq, verts = analyze("Example 4.6 (coordination): A=[[0,2],[1,0]], B=[[0,1],[2,0]]",
+    # Example 4.5 (paper): a coordination game with strict inclusion
+    eq, verts = analyze("Example 4.5 (coordination): A=[[0,2],[1,0]], B=[[0,1],[2,0]]",
                         [[0, 2], [1, 0]], [[0, 1], [2, 0]])
     assert not eq
     assert any(not is_product(v) for v in verts)
 
-    # Example 4.7: Matching Pennies — CE = conv(NE)
-    eq, verts = analyze("Example 4.7 (Matching Pennies): A=[[1,-1],[-1,1]], B=-A",
+    # Example 4.6: Matching Pennies — CE = conv(NE)
+    eq, verts = analyze("Example 4.6 (Matching Pennies): A=[[1,-1],[-1,1]], B=-A",
                         [[1, -1], [-1, 1]], [[-1, 1], [1, -1]])
     assert eq
     assert len(verts) == 1
     assert verts == {(Rational(1, 4),) * 4}
 
-    # Example 4.8: Prisoner's Dilemma — CE = conv(NE), singleton
-    eq, verts = analyze("Example 4.8 (Prisoner's Dilemma): A=[[2,0],[3,1]], B=A^T",
+    # Example 4.7: Prisoner's Dilemma — CE = conv(NE), singleton
+    eq, verts = analyze("Example 4.7 (Prisoner's Dilemma): A=[[2,0],[3,1]], B=A^T",
                         [[2, 0], [3, 1]], [[2, 3], [0, 1]])
     assert eq
     assert verts == {(0, 0, 0, 1)}
