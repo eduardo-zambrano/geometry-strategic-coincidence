@@ -9,13 +9,9 @@ The paper studies finite games for which the set of correlated equilibria
 $\mathrm{CE}(G)$ coincides with the convex hull of Nash equilibrium
 distributions $\mathrm{conv}(\mathrm{NE}(G))$ — a property the paper calls
 *strategic coincidence*. This repository's purpose is to let any reader
-independently reproduce every numerical claim, every worked example, and
-every computational table in the paper.
+independently reproduce the numerical claims, worked examples, and
+computational tables in the paper.
 
-All computations use `sympy` rationals: there is no floating-point
-arithmetic anywhere in the verification path. Each script ends with hard
-`assert` statements that fail loudly if any number drifts from the paper's
-stated value. A successful run prints "All assertions passed" or equivalent.
 
 ## Quick start
 
@@ -62,7 +58,7 @@ The core utility is `scripts/ce_polytope.py`, which implements:
   the paper's Lemma 5.2.
 
 Every claim in the verifier scripts is checked exactly, using these
-primitives. There is no Monte Carlo, no LP solver, no numerical tolerance.
+primitives.
 
 ## Key reproducible numbers
 
