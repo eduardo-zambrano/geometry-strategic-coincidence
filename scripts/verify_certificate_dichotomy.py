@@ -1,5 +1,5 @@
 """
-Replicates Theorem 5.6 (Certificate-generic productness dichotomy) by
+Replicates Theorem 6.2 (Certificate dichotomy) by
 demonstrating each of the three alternatives on concrete certificates.
 
 (i) Non-rectangular support: a 2x2 support-omitting-one-corner certificate
@@ -11,7 +11,7 @@ demonstrating each of the three alternatives on concrete certificates.
      polynomials Phi^{S,T}_{ii'jj'} vanish identically.
 
 (iii) Rectangular support, generically non-product: the 3x3 certificate from
-      Example 5.4 yields a Cramer solution with at least one nonzero
+      Example 6.4 yields a Cramer solution with at least one nonzero
       cross-minor polynomial. The productness locus is a proper algebraic
       subset of payoff space.
 """
@@ -95,7 +95,7 @@ def case_ii_demo():
 
 def case_iii_demo():
     """
-    The 3x3 certificate from Example 5.4. Show that the cross-minor
+    The 3x3 certificate from Example 6.4. Show that the cross-minor
     polynomial Phi is non-identically zero.
     """
     print("\n" + "=" * 60)
@@ -106,11 +106,11 @@ def case_iii_demo():
     # Within the rectangle, R 1->3 has coefficients (A11-A31, A12-A32) on
     # (p11, p12); R 2->3 has (A21-A31, A22-A32) on (p21, p22); C 1->2 has
     # (B11-B12, B21-B22) on (p11, p21). Using the actual numerical payoffs
-    # of Example 5.4 yields the matrix below; we perturb symbolically to
+    # of Example 6.4 yields the matrix below; we perturb symbolically to
     # show Phi is not identically zero.
     a, b, c, d, f, g = symbols('a b c d f g')
     # General active system with these 6 parameters, structurally matching
-    # Example 5.4: row 1 contribution on (p11,p12) is (a, b); row 2 on
+    # Example 6.4: row 1 contribution on (p11,p12) is (a, b); row 2 on
     # (p21,p22) is (c, d); col 1 on (p11,p21) is (f, g).
     M = Matrix([
         [1, 1, 1, 1],
@@ -125,11 +125,11 @@ def case_iii_demo():
     print(f"  Cycle-imbalance polynomial in (a,b,c,d,f,g):")
     print(f"    {cycle}")
     print(f"  Identically zero? {cycle == 0}")
-    # Substitute Example 5.4 values: a=1, b=-1, c=-3, d=1, f=1, g=-1
+    # Substitute Example 6.4 values: a=1, b=-1, c=-3, d=1, f=1, g=-1
     val = cycle.subs([(a, 1), (b, -1), (c, -3), (d, 1), (f, 1), (g, -1)])
-    print(f"  At Example 5.4 values (a,b,c,d,f,g)=(1,-1,-3,1,1,-1):  {val}")
+    print(f"  At Example 6.4 values (a,b,c,d,f,g)=(1,-1,-3,1,1,-1):  {val}")
     assert val == Rational(1, 18)
-    print(f"  -> Equals 1/18, matches Example 5.4 cycle imbalance.")
+    print(f"  -> Equals 1/18, matches Example 6.4 cycle imbalance.")
     print(f"  -> Conclusion: case (iii), generically non-product.")
 
 
@@ -138,7 +138,7 @@ def main():
     case_ii_demo()
     case_iii_demo()
     print("\n" + "=" * 60)
-    print("Theorem 5.6 (certificate-generic dichotomy) demonstrated on")
+    print("Theorem 6.2 (certificate dichotomy) demonstrated on")
     print("each of the three alternatives.")
     print("=" * 60)
 

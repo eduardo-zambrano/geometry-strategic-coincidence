@@ -1,6 +1,6 @@
 """
-Replicates Theorem 4.2 (Complete 2x2 Classification) and the worked examples
-in Section 4.6 and Appendix B.
+Replicates the exact 2x2 classification of Proposition A.1 / Table 2 and
+the worked examples in Section 4.3 and Appendix B.
 
 For each game in a hand-curated list, computes:
   - payoff differences d1, d2, e1, e2

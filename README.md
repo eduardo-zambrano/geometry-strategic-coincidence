@@ -1,17 +1,18 @@
-# Replication code: *The Geometry of Strategic Coincidence*
+# Replication code: *When Is Every Correlated Equilibrium a Mixture of Nash Equilibria?*
 
 This repository contains exact-arithmetic verification code for the
 computational and worked-example claims of the paper
 
-> Eduardo Zambrano. *The Geometry of Strategic Coincidence.*
+> Eduardo Zambrano. *When Is Every Correlated Equilibrium a Mixture of Nash Equilibria?*
 
 The paper studies finite games for which the set of correlated equilibria
 $\mathrm{CE}(G)$ coincides with the convex hull of Nash equilibrium
 distributions $\mathrm{conv}(\mathrm{NE}(G))$ — a property the paper calls
-*strategic coincidence*. This repository's purpose is to let any reader
-independently reproduce the numerical claims, worked examples, and
-computational tables in the paper.
-
+*strategic coincidence* — and proves a universal realization theorem: every
+strictly positive non-product $2\times2$ distribution is a robust extreme
+correlated equilibrium of an explicit $2\times3$ game. This repository's
+purpose is to let any reader independently reproduce the numerical claims,
+worked examples, and computational tables in the paper.
 
 ## Quick start
 
@@ -27,11 +28,12 @@ by the 576-game enumeration.
 
 | # | Script | Reproduces |
 |---|---|---|
-| 1 | `verify_576_enumeration.py` | Section 7.1 and Table 1: the 504/72 split across all 576 ordinal 2×2 games, plus every sub-count of the mutually-exclusive partition |
-| 2 | `verify_2x2_classification.py` | The worked examples of Section 4.6 and Appendix B (Matching Pennies, Prisoner's Dilemma, complete indifference, symmetric coordination, the degenerate non-CI/non-CS example) and the Battle of the Sexes used in Figure 1 |
-| 3 | `verify_3x3_example.py` | Example 5.4 and Proposition 5.5: the 3×3 game with a rectangular-support non-product CE vertex, all twelve obedience inequalities, the active 9×9 vertex condition, and the symbolic open-set persistence claim. Also reproduces Appendix C's determinant calculation |
-| 4 | `verify_certificate_dichotomy.py` | Theorem 5.6: each of the three alternatives (non-rectangular, rank-one-forcing, generically non-product) demonstrated on concrete certificates |
-| 5 | `verify_pretightness_remark.py` | The counterexample in Section 6.1 motivating Remark 6.4: the game $A = B = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ is strategically coincident but not pre-tight |
+| 1 | `verify_576_enumeration.py` | Section 8.1 and Table 1 (Section 4.2): the 504/72 split across all 576 ordinal 2×2 games, every sub-count of the mutually-exclusive partition, and the cross-check that the closed-form test of Proposition A.1 (Table 2) reproduces the enumerated non-product vertex sets exactly — 0 mismatches, 144 non-product vertices (two per strict-inclusion class) |
+| 2 | `verify_2x2_classification.py` | The worked examples of Section 4.3 and Appendix B (Matching Pennies, Prisoner's Dilemma, complete indifference, symmetric coordination, the non-CI/non-CS example) and the Battle of the Sexes used in Figure 1 |
+| 3 | `verify_2x3_universal.py` | Theorem 5.1 (universal 2×3 realization) verified symbolically for general $(a,b,c,d)$; Example 5.3 and four further instances verified in exact rational arithmetic; Corollary 5.2 (the unused action extremizes an already-feasible target) |
+| 4 | `verify_3x3_example.py` | Example 6.4 and Proposition 6.5: the 3×3 game with a rectangular-support non-product CE vertex, all twelve obedience inequalities, the active vertex condition with certificate determinant −6, and the symbolic open-set persistence claim |
+| 5 | `verify_certificate_dichotomy.py` | Theorem 6.2: each of the three alternatives (non-rectangular, rank-one-forcing, generically non-product) demonstrated on concrete certificates |
+| 6 | `verify_pretightness_remark.py` | Example 7.1 and Section 7.4: the game $A = B = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ satisfies CE = conv(NE) but is not pre-tight |
 
 ## Method
 
@@ -55,10 +57,11 @@ The core utility is `scripts/ce_polytope.py`, which implements:
 - **Productness test**: a nonnegative matrix $P$ is product iff every
   $2 \times 2$ minor $p_{ij}p_{i'j'} - p_{ij'}p_{i'j}$ vanishes. This is
   equivalent to the rectangular-support / cycle-balance decomposition of
-  the paper's Lemma 5.2.
+  the paper's Lemma 3.5.
 
 Every claim in the verifier scripts is checked exactly, using these
-primitives.
+primitives. The universal 2×3 construction is additionally verified
+symbolically (sympy symbols) as a polynomial identity in $(a,b,c,d)$.
 
 ## Key reproducible numbers
 
@@ -81,11 +84,26 @@ Table 1 partition (mutually exclusive):
   Anti-coordination games:                     36
                                               ---
   Subtotal CE strict containing conv(NE):      72
+
+Cross-check of Proposition A.1 (Table 2) against enumeration:
+  Classes with mismatched non-product vertex sets: 0
+  Total non-product vertices (matched exactly):    144
 ```
+
+Running `verify_2x3_universal.py` confirms symbolically that, for the game
+of Theorem 5.1, the obedience gains at the embedded distribution are
+$(0, \Delta, 0, \Delta, \Delta, 0)$ with $\Delta = ad - bc$, that the active
+certificate matrix has determinant $-ab(a+b+c+d)$, and that the embedded
+distribution is the unique solution of the active system. For Example 5.3's
+instance $(a,b,c,d) = (1/6, 1/6, 1/6, 1/2)$ (and four further instances) the
+embedded distribution is confirmed to be a non-product CE vertex by exact
+rational vertex testing, with cycle imbalance $1/18$. Deleting the third
+column, the same distribution is a correlated equilibrium — but not a
+vertex — of the $2\times2$ subgame, confirming Corollary 5.2.
 
 Running `verify_3x3_example.py` confirms that the joint distribution
 $$P = \begin{pmatrix} 1/6 & 1/6 & 0 \\ 1/6 & 1/2 & 0 \\ 0 & 0 & 0 \end{pmatrix}$$
-is a CE vertex of the game in Example 5.4, has rectangular support
+is a CE vertex of the game in Example 6.4, has rectangular support
 $\{1,2\} \times \{1,2\}$, and has cycle imbalance $p_{11}p_{22} - p_{12}p_{21} = 1/18$.
 The 4×4 certificate matrix has determinant $-6$. Open-set persistence is
 demonstrated by symbolic perturbation in $\epsilon$.
@@ -93,12 +111,12 @@ demonstrated by symbolic perturbation in $\epsilon$.
 Running `verify_certificate_dichotomy.py` symbolically confirms that the
 generic 2×2 full-support certificate has cycle-imbalance polynomial
 identically zero in $(d_1, d_2, e_1, e_2)$ — placing every such certificate
-in case (ii) of Theorem 5.6 — while the 3×3 certificate of Example 5.4 has
+in case (ii) of Theorem 6.2 — while the 3×3 certificate of Example 6.4 has
 cycle-imbalance polynomial
 $$\frac{bdfg(-ad + bc)}{Q^2}$$
 which is non-identically zero, placing the certificate in case (iii). At
 the specific values $(a,b,c,d,f,g) = (1, -1, -3, 1, 1, -1)$ corresponding
-to Example 5.4, this evaluates to $1/18$ as expected.
+to Example 6.4, this evaluates to $1/18$ as expected.
 
 ## Repository layout
 
@@ -107,16 +125,16 @@ to Example 5.4, this evaluates to $1/18$ as expected.
 ├── README.md                          this file
 ├── LICENSE                            MIT
 ├── requirements.txt                   sympy
-├── run_all.sh                         runs all five scripts in order
+├── run_all.sh                         runs all six scripts in order
 └── scripts/
     ├── ce_polytope.py                 shared utilities (exact CE vertex
     │                                  enumeration, productness tests)
-    ├── verify_576_enumeration.py      Section 7.1, Table 1
-    ├── verify_2x2_classification.py   Section 4.6, Appendix B
-    ├── verify_3x3_example.py          Example 5.4, Proposition 5.5,
-    │                                  Appendix C
-    ├── verify_certificate_dichotomy.py Theorem 5.6 (three cases)
-    └── verify_pretightness_remark.py  Section 6.1 counterexample
+    ├── verify_576_enumeration.py      Section 8.1, Table 1, Prop A.1 cross-check
+    ├── verify_2x2_classification.py   Section 4.3, Appendix B
+    ├── verify_2x3_universal.py        Theorem 5.1, Corollary 5.2, Example 5.3
+    ├── verify_3x3_example.py          Example 6.4, Proposition 6.5
+    ├── verify_certificate_dichotomy.py Theorem 6.2 (three cases)
+    └── verify_pretightness_remark.py  Example 7.1, Section 7.4
 ```
 
 ## Reading the scripts

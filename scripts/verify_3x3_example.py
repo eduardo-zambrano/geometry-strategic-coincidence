@@ -1,5 +1,5 @@
 """
-Replicates Example 5.4 and Proposition 5.5 of the paper: a 3x3 game whose
+Replicates Example 6.4 and Proposition 6.5 of the paper: a 3x3 game whose
 CE polytope has a non-product vertex with rectangular {1,2}x{1,2} support.
 
 Verifies:
@@ -17,7 +17,7 @@ from sympy import Matrix, Rational, symbols, simplify
 from ce_polytope import is_ce, is_vertex_mxn, is_product_matrix, ce_constraints_mxn
 
 
-# Game from Example 5.4
+# Game from Example 6.4
 A = [[1, -1, 0], [-3, 1, 0], [0, 0, 100]]
 B = [[1, 0, -10], [0, 1, -10], [0, 0, 100]]
 P = [[Rational(1, 6), Rational(1, 6), 0],
@@ -27,7 +27,7 @@ P = [[Rational(1, 6), Rational(1, 6), 0],
 
 def main():
     print("=" * 60)
-    print("Example 5.4 verification: 3x3 rectangular non-product CE vertex")
+    print("Example 6.4 verification: 3x3 rectangular non-product CE vertex")
     print("=" * 60)
 
     # 1. Sum to 1
@@ -86,14 +86,14 @@ def main():
     rhs = Matrix([1, 0, 0, 0])
     det = M_active.det()
     sol = M_active.solve(rhs)
-    print(f"\n[6] Active 4x4 certificate matrix (Appendix C):")
+    print(f"\n[6] Active 4x4 certificate matrix (Example 6.4, extremality step):")
     print(f"    det = {det}")
     print(f"    Cramer solution (p11, p12, p21, p22) = {tuple(sol)}")
     assert det == -6
     assert tuple(sol) == (Rational(1, 6), Rational(1, 6),
                           Rational(1, 6), Rational(1, 2))
 
-    # 7. Open-set persistence (Proposition 5.5)
+    # 7. Open-set persistence (Proposition 6.5)
     # Perturb each payoff by a symbolic epsilon, check that determinant,
     # all positive entries, all complementary inequalities, and cycle
     # imbalance remain nonzero / valid in a neighborhood.
@@ -123,7 +123,7 @@ def main():
     assert cycle_per.subs(eps, 0) == Rational(1, 18)
 
     print("\n" + "=" * 60)
-    print("All claims of Example 5.4 and Proposition 5.5 verified.")
+    print("All claims of Example 6.4 and Proposition 6.5 verified.")
     print("=" * 60)
 
 
